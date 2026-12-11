@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-000225-95FB-DomiRankEntropyMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the DomiRank entropy of every finite connected nonregular simple graph $G$ nonincreasing throughout the stable competition interval? Equivalently, for every pair $0<\\sigma<\\tau<-1/\\lambda_{\\min}(A)$, does the following inequality hold?\n\n$$H_G(\\tau)\\le H_G(\\sigma).$$",
+          "title": "Is DomiRank entropy nonincreasing with competition?",
+          "value": "Determines whether increasing the competition parameter can increase the entropy of the clipped and normalized DomiRank distribution on a connected nonregular graph."
+        },
+        "zh": {
+          "statement": "对每个有限连通非正则简单图 $G$，DomiRank 熵在整个稳定竞争参数区间上都单调不增吗？等价地，对任意满足 $0<\\sigma<\\tau<-1/\\lambda_{\\min}(A)$ 的参数对，下列不等式是否成立？\n\n$$H_G(\\tau)\\le H_G(\\sigma).$$",
+          "title": "DomiRank 熵是否随竞争参数增大而单调不增？",
+          "value": "判定在连通非正则图上，增大竞争参数是否可能提高对 DomiRank 得分取正部并归一化后所得分布的熵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yingying Zhang",
+          "Chengye Zhao"
+        ],
+        "locator": "arXiv 2610.00107v1, Section 4.1, Remark 4.6, page 13",
+        "path": "README.md",
+        "prior_credit": "Yingying Zhang and Chengye Zhao pose the unconditional question in Remark 4.6. The Trureturing repository supplies the formal refutation.",
+        "revision": "571b098c2667ab009b3ba99c6e940f80aca2cfc6",
+        "sha256": "77a9d534268cde5792dff8aa605948558068cf5016668c57c9cf00932d28316e"
+      },
+      "state": "preparing",
+      "target_digest": "20fc6d7c080955e145ba5a042aa266e7124e892119e0bff3f9077aaa06bb2b5d"
+    }
+  }
 }
