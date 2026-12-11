@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the DomiRank entropy of every finite connected nonregular simple graph $G$ nonincreasing throughout the stable competition interval?",
+      "id": "finite-graph",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Connected → nonregular G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every pair $0<\\sigma<\\tau<-1/\\lambda_{\\min}(A)$",
+      "id": "stable-parameters",
+      "lean_fragment": "0 < σ → σ < -1 / spectralMinimum G → 0 < τ → τ < -1 / spectralMinimum G →\n      σ < τ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Gamma_G(s)=s(I+sA)^{-1}A\\mathbf{1}",
+      "id": "inverse-equilibrium",
+      "lean_fragment": "exact s • ((1 + s • graphAdj G)⁻¹ *ᵥ graphDegrees G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_i(s)=\\max\\{(\\Gamma_G(s))_i,0\\},\\qquad p_i(s)=\\frac{c_i(s)}{\\sum_{j\\in V}c_j(s)}",
+      "id": "clipped-probabilities",
+      "lean_fragment": "let clipped {W : Type} (p : W → ℝ) : W → ℝ := fun i => max (p i) 0\n  let normalized {W : Type} [Fintype W] (p : W → ℝ) : W → ℝ :=\n    fun i => clipped p i / ∑ j, clipped p j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The DomiRank entropy in bits is\n\n$$H_G(s)=-\\sum_{i\\in V}p_i(s)\\log_2 p_i(s),$$\n\nwhere $0\\log_2 0=0$.",
+      "id": "entropy-bits",
+      "lean_fragment": "(∑ i, Real.negMulLog (p i)) / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$H_G(\\tau)\\le H_G(\\sigma).$$",
+      "id": "nonincrease",
+      "lean_fragment": "σ < τ → graphEntropyBits G τ ≤ graphEntropyBits G σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-571b098c2667ab009b3ba99c6e940f80aca2cfc6",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a precise universal comparison throughout the stable interval using the actual inverse equilibrium, its clipped and normalized scores, and Shannon entropy in bits. The fixed Trureturing theorem answers the question by showing a strict increase.",
+      "credit": "Yingying Zhang and Chengye Zhao posed the unconditional question in Remark 4.6 of their DomiRank preprint. The Trureturing formalization supplies the later disproof.",
+      "motivation": "Competition changes the distribution of vertex importance. The authors ask whether increasing it always makes the entropy of this distribution stay the same or decrease on a connected nonregular graph.",
+      "statement": "Is the DomiRank entropy of every finite connected nonregular simple graph $G$ nonincreasing throughout the stable competition interval? Equivalently, for every pair $0<\\sigma<\\tau<-1/\\lambda_{\\min}(A)$, does the following inequality hold?\n\n$$H_G(\\tau)\\le H_G(\\sigma).$$",
+      "title": "Is DomiRank entropy nonincreasing with competition?"
+    },
+    "zh": {
+      "contribution": "冻结目标量化稳定区间内的任意有序参数对，采用实际矩阵逆求平衡得分，取正部并归一化，再计算以比特为单位的香农熵。Trureturing 的固定定理给出熵严格增大的反例。",
+      "credit": "Yingying Zhang 和 Chengye Zhao 在 DomiRank 预印本的备注 4.6 提出这一无条件问题。Trureturing 提供对同一命题的后续形式化否证。",
+      "motivation": "竞争强度会改变图上顶点的重要性分布。作者询问，在任意连通非正则图上增大竞争强度时，这一分布的熵是否总是保持不变或下降。",
+      "statement": "对每个有限连通非正则简单图 $G$，DomiRank 熵在整个稳定竞争参数区间上都单调不增吗？等价地，对任意满足 $0<\\sigma<\\tau<-1/\\lambda_{\\min}(A)$ 的参数对，下列不等式是否成立？\n\n$$H_G(\\tau)\\le H_G(\\sigma).$$",
+      "title": "DomiRank 熵是否随竞争参数增大而单调不增？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-000225-95FB-DomiRankEntropyMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The zero and upper endpoints are excluded. The equal-parameter comparison would be automatic. Zero probabilities contribute zero, and an edge guarantees positive total clipped mass in the stated interval.",
+    "correspondence": {
+      "conclusion": "On every such graph, entropy at the later parameter is at most entropy at the earlier parameter.",
+      "correspondence": "Finite ordinals label all finite graphs. Both statements use the least adjacency eigenvalue, the actual inverse equilibrium, the positive-part normalization and the same orientation of the nonincrease inequality.",
+      "definitions": "Section 2 and equation 3 supply real adjacency and the inverse equilibrium with threshold one. Equation 8 and Algorithm 1 steps 16 through 19 give clipping, normalization and bits-valued entropy.",
+      "hypotheses": "The finite simple graph is connected and has unequal vertex degrees. Each of the two ordered real parameters is positive and lies strictly below the graph-specific spectral bound.",
+      "reviewer": "site-review-vvTtLSzv3O_-P2cdeHcPi8oP7Y5jLKDVt7XQKNycPsM",
+      "scope": "The target is the entire unconditional question from Remark 4.6. Theorem 4.5 is conditional, and Conjecture 4.7 with Remark 4.8 compares a graph with a same-order star at a common relative strength.",
+      "source_statement": "Remark 4.6 on page 13 of the first arXiv version poses unconditional DomiRank entropy monotonicity on connected nonregular graphs as an open problem."
+    },
+    "dependencies": "The definition uses Mathlib finite sums, simple graphs, real symmetric spectra, matrix inversion and logarithms. The earlier conditional theorem is background for the question. The fixed Trureturing declaration supplies the disproof.",
+    "domains": "The target ranges over finite nonempty unweighted undirected simple graphs, and each comparison ranges over the full stable open interval of positive real strengths.",
+    "nonvacuity": "The path on three vertices satisfies the graph hypotheses. Its least adjacency eigenvalue is negative, so there are ordered pairs in its stable interval.",
+    "preparer": "site-publication-571b098c2667ab009b3ba99c6e940f80aca2cfc6",
+    "reviewer": "site-review-vvTtLSzv3O_-P2cdeHcPi8oP7Y5jLKDVt7XQKNycPsM",
+    "source_sha256": "77a9d534268cde5792dff8aa605948558068cf5016668c57c9cf00932d28316e",
+    "target_digest": "20fc6d7c080955e145ba5a042aa266e7124e892119e0bff3f9077aaa06bb2b5d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yingying Zhang",
+      "Chengye Zhao"
+    ],
+    "locator": "arXiv 2610.00107v1, Section 4.1, Remark 4.6, page 13",
+    "path": "README.md",
+    "prior_credit": "Yingying Zhang and Chengye Zhao pose the unconditional question in Remark 4.6. The Trureturing repository supplies the formal refutation.",
+    "revision": "571b098c2667ab009b3ba99c6e940f80aca2cfc6",
+    "sha256": "77a9d534268cde5792dff8aa605948558068cf5016668c57c9cf00932d28316e"
+  },
+  "source_digest": "77a9d534268cde5792dff8aa605948558068cf5016668c57c9cf00932d28316e",
+  "sources": {
+    "README.md": {
+      "sha256": "77a9d534268cde5792dff8aa605948558068cf5016668c57c9cf00932d28316e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let nonregular {W : Type} [Fintype W] [DecidableEq W] (G : SimpleGraph W)\n      [DecidableRel G.Adj] : Prop :=\n    ∃ u v, (∑ w, if G.Adj u w then (1 : ℕ) else 0) ≠\n      ∑ w, if G.Adj v w then (1 : ℕ) else 0\n  let clipped {W : Type} (p : W → ℝ) : W → ℝ := fun i => max (p i) 0\n  let normalized {W : Type} [Fintype W] (p : W → ℝ) : W → ℝ :=\n    fun i => clipped p i / ∑ j, clipped p j\n  let entropyBits {W : Type} [Fintype W] (p : W → ℝ) : ℝ :=\n    (∑ i, Real.negMulLog (p i)) / Real.log 2\n  let spectralMinimum {W : Type} [Fintype W] (G : SimpleGraph W) [DecidableRel G.Adj] :\n      ℝ := by\n    classical\n    by_cases h : Nonempty W\n    · letI := h\n      exact Finset.univ.inf' Finset.univ_nonempty (G.isHermitian_adjMatrix ℝ).eigenvalues\n    · exact 0\n  let graphAdj {W : Type} [Fintype W] (G : SimpleGraph W) [DecidableRel G.Adj] :\n      Matrix W W ℝ := G.adjMatrix ℝ\n  let graphDegrees {W : Type} [Fintype W] (G : SimpleGraph W) [DecidableRel G.Adj] :\n      W → ℝ := graphAdj G *ᵥ (fun _ => 1)\n  let graphGamma {W : Type} [Fintype W] [DecidableEq W] (G : SimpleGraph W)\n      [DecidableRel G.Adj] (s : ℝ) : W → ℝ := by\n    classical\n    exact s • ((1 + s • graphAdj G)⁻¹ *ᵥ graphDegrees G)\n  let graphEntropyBits {W : Type} [Fintype W] [DecidableEq W] (G : SimpleGraph W)\n      [DecidableRel G.Adj] (s : ℝ) : ℝ :=\n    entropyBits (normalized (graphGamma G s))\n  ∀ (n : ℕ), 0 < n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Connected → nonregular G → ∀ σ τ : ℝ,\n      0 < σ → σ < -1 / spectralMinimum G → 0 < τ → τ < -1 / spectralMinimum G →\n      σ < τ → graphEntropyBits G τ ≤ graphEntropyBits G σ\n",
+    "state": "preparing",
+    "target_digest": "20fc6d7c080955e145ba5a042aa266e7124e892119e0bff3f9077aaa06bb2b5d"
+  },
+  "target_id": "proposition"
+}

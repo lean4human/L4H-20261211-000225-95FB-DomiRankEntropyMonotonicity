@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive order excludes the empty graph. Connected graphs of order one and two have equal degrees and are excluded by nonregularity.",
+      "clause": "finite-graph",
+      "conclusion": "For every graph in this class, the subsequent inequalities compare entropy at two strengths of that same graph.",
+      "definitions": "SimpleGraph represents symmetric loopless adjacency. The local nonregular predicate counts the neighbors of two vertices by summing adjacency indicators and requires unequal counts.",
+      "dependencies": "The target uses Mathlib simple graphs and finite sums. Section 2 specifies unweighted graph adjacency, and Remark 4.6 supplies connectedness and nonregularity.",
+      "hypotheses": "The graph is finite, connected and nonregular. The decidable adjacency argument enables the finite counts and exists for every finite graph.",
+      "nonvacuity": "The three-vertex path is connected and has degrees one, two and one, so the graph hypotheses admit a concrete instance.",
+      "quantifiers": "The quantifiers range over every positive natural order and every simple graph on that many vertices. Relabeling a finite graph identifies its vertex type with the corresponding finite ordinal.",
+      "scope_and_credit": "Yingying Zhang and Chengye Zhao pose this graph-wide question in Remark 4.6. Their star-minimum conjecture has a separate comparison across graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval excludes zero and the spectral endpoint where the equilibrium matrix is singular. Equal parameters yield equality automatically.",
+      "clause": "stable-parameters",
+      "conclusion": "These premises implement the manuscript’s chained inequality. Positivity of the larger parameter and the upper bound on the smaller parameter follow by transitivity.",
+      "definitions": "The spectral minimum is the infimum over all eigenvalues of the real symmetric adjacency matrix, hence the least eigenvalue for a nonempty finite vertex set.",
+      "dependencies": "Theorem 2.1 and Remark 2.2 give the interval and invertibility. The Lean fragment uses the finite eigenvalue list of the Hermitian adjacency matrix.",
+      "hypotheses": "Both parameters are strictly positive and below minus one divided by the least adjacency eigenvalue. The strict order makes sigma the earlier parameter.",
+      "nonvacuity": "An edge yields a negative Rayleigh quotient for the difference of its endpoint basis vectors. The least eigenvalue is negative and the interval has positive length.",
+      "quantifiers": "For each admissible graph the target quantifies over all ordered pairs of real strengths in the graph-dependent open interval.",
+      "scope_and_credit": "The full stable region comes from Zhang and Zhao. Remark 4.6 asks about unconditional nonincrease after Theorem 4.5 gives sufficient conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the spectral endpoint the matrix is singular. At zero the raw score would vanish, and both endpoints are outside the compared strengths.",
+      "clause": "inverse-equilibrium",
+      "conclusion": "Multiplying the inverse equilibrium by the equilibrium matrix gives the strength times the degree vector, which is the steady-state equation in the source.",
+      "definitions": "The target uses the real adjacency matrix and its product with the all-ones vector. The matrix identity and the nonsingular matrix inverse implement the stated equilibrium.",
+      "dependencies": "Equation 3 of Theorem 2.1 and Algorithm 1 step 16 use this inverse on the actual adjacency matrix. Mathlib supplies the matrix and vector operations.",
+      "hypotheses": "The dominance threshold equals one as in Section 2. The parameter is within the positive stable domain where the matrix is positive definite.",
+      "nonvacuity": "All eigenvalues of the equilibrium matrix are positive in the stable interval, so the inverse used on each admissible graph and parameter exists.",
+      "quantifiers": "The equilibrium is defined for each graph and real strength and provides a coordinate for every vertex. The comparison uses the same graph at both strengths.",
+      "scope_and_credit": "The exact equilibrium and the threshold convention are from Zhang and Zhao. Their small-parameter expansion is an approximation to this equilibrium.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative or zero score contributes probability zero. An edge and a positive parameter ensure the denominator is positive throughout the specified interval.",
+      "clause": "clipped-probabilities",
+      "conclusion": "The resulting probabilities are nonnegative and sum to one. Applying these definitions to the inverse equilibrium yields the distribution used in the entropy.",
+      "definitions": "Clipping uses the maximum of an equilibrium score and zero. Normalization divides each clipped score by the total of all clipped scores.",
+      "dependencies": "Algorithm 1 steps 17 and 18 clip negative scores and normalize. This agrees with the Lean positive part and finite sum.",
+      "hypotheses": "Stable positive parameters and a connected nonregular graph ensure positive total clipped mass. Individual scores may have either sign.",
+      "nonvacuity": "If every score were nonpositive, the equilibrium matrix with nonnegative entries would send the score vector to a nonpositive vector. The positive strength times the degree vector has a positive entry.",
+      "quantifiers": "Every score is clipped coordinate by coordinate. Each probability is divided by the same sum over all vertices of the chosen graph.",
+      "scope_and_credit": "The implementation of the source entropy follows Zhang and Zhao’s clipping convention. Positivity of the total mass supplies well-definedness throughout the intended domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coordinate contributes zero by the usual entropy convention, and a probability of one also contributes zero.",
+      "clause": "entropy-bits",
+      "conclusion": "The Lean expression equals the negative sum of each probability times its base-two logarithm. Its value is taken separately at each competition parameter.",
+      "definitions": "Real.negMulLog implements the negative probability times its natural logarithm. Dividing the finite sum by the natural logarithm of two converts it to bits.",
+      "dependencies": "Equation 8 and Algorithm 1 step 19 select base-two Shannon entropy. Mathlib real logarithms give its change-of-base expression.",
+      "hypotheses": "The input is the clipped and normalized equilibrium distribution. Its nonnegative entries and total mass one give the probability hypotheses of equation 8.",
+      "nonvacuity": "The positive normalization denominator guarantees a probability distribution on every admissible graph, including when some scores are clipped to zero.",
+      "quantifiers": "Entropy sums over every vertex of the finite graph at each of the two parameters. Probability zero contributes a zero summand.",
+      "scope_and_credit": "The entropy definition comes from Zhang and Zhao. A fixed positive normalization by the maximum entropy of a graph preserves the ordering of its two values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of entropies is permitted at distinct strengths. Including identical parameter pairs would only add reflexive inequalities.",
+      "clause": "nonincrease",
+      "conclusion": "The larger parameter tau has entropy at most that at the smaller parameter sigma. A strict increase on one pair disproves this universal claim.",
+      "definitions": "Each occurrence of graphEntropyBits computes the bits-valued Shannon entropy of the clipped and normalized inverse equilibrium.",
+      "dependencies": "Remark 4.6 poses the unconditional question. The fixed Trureturing claim has the same inequality and hypotheses, and its result proves the negation.",
+      "hypotheses": "The comparison keeps the graph fixed. The earlier and later parameters both belong to its stable interval.",
+      "nonvacuity": "The fixed Trureturing refutation supplies a connected six-vertex nonregular graph with admissible parameters one twentieth and one sixth and a strict entropy increase.",
+      "quantifiers": "The assertion compares every strictly ordered pair of stable positive parameters and applies to every graph satisfying the preceding hypotheses.",
+      "scope_and_credit": "Zhang and Zhao supply the open question. Trureturing supplies the later formal disproof of the same universal proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c0025dea4d7979cf292a6a8ce47f2925329eea3ecaa13b98214be36b64033316",
+  "repository": "lean4human/L4H-20261211-000225-95FB-DomiRankEntropyMonotonicity",
+  "reviewer_operation": "site-review-vvTtLSzv3O_-P2cdeHcPi8oP7Y5jLKDVt7XQKNycPsM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full question is the unconditional version explicitly posed by Yingying Zhang and Chengye Zhao in Remark 4.6 of arXiv 2610.00107 version 1. The clauses account for the graph class and nonregularity, two arbitrary stable ordered strengths, the least-eigenvalue bound, the exact equilibrium with dominance threshold one, clipping and normalization, Shannon entropy in bits, and the nonincrease inequality. The definitions are traced to Section 2, equation 8 and Algorithm 1. Theorem 4.5 supplies conditional motivation. Conjecture 4.7 has a separate original statement and graph comparison. The fixed Trureturing result answers the entire Remark 4.6 proposition in the negative.",
+  "source_digest": "77a9d534268cde5792dff8aa605948558068cf5016668c57c9cf00932d28316e",
+  "target_id": "proposition"
+}
