@@ -24,6 +24,30 @@
           "value": "判定在连通非正则图上，增大竞争参数是否可能提高对 DomiRank 得分取正部并归一化后所得分布的熵。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero and upper endpoints are excluded. The equal-parameter comparison would be automatic. Zero probabilities contribute zero, and an edge guarantees positive total clipped mass in the stated interval.",
+        "correspondence": {
+          "conclusion": "On every such graph, entropy at the later parameter is at most entropy at the earlier parameter.",
+          "correspondence": "Finite ordinals label all finite graphs. Both statements use the least adjacency eigenvalue, the actual inverse equilibrium, the positive-part normalization and the same orientation of the nonincrease inequality.",
+          "definitions": "Section 2 and equation 3 supply real adjacency and the inverse equilibrium with threshold one. Equation 8 and Algorithm 1 steps 16 through 19 give clipping, normalization and bits-valued entropy.",
+          "hypotheses": "The finite simple graph is connected and has unequal vertex degrees. Each of the two ordered real parameters is positive and lies strictly below the graph-specific spectral bound.",
+          "reviewer": "site-review-vvTtLSzv3O_-P2cdeHcPi8oP7Y5jLKDVt7XQKNycPsM",
+          "scope": "The target is the entire unconditional question from Remark 4.6. Theorem 4.5 is conditional, and Conjecture 4.7 with Remark 4.8 compares a graph with a same-order star at a common relative strength.",
+          "source_statement": "Remark 4.6 on page 13 of the first arXiv version poses unconditional DomiRank entropy monotonicity on connected nonregular graphs as an open problem."
+        },
+        "dependencies": "The definition uses Mathlib finite sums, simple graphs, real symmetric spectra, matrix inversion and logarithms. The earlier conditional theorem is background for the question. The fixed Trureturing declaration supplies the disproof.",
+        "domains": "The target ranges over finite nonempty unweighted undirected simple graphs, and each comparison ranges over the full stable open interval of positive real strengths.",
+        "evidence": {
+          "audit_sha256": "772647ddc04827935ac31a6542ecbfd0389b3d8113fc6d7979d728810a63d474",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c0025dea4d7979cf292a6a8ce47f2925329eea3ecaa13b98214be36b64033316"
+        },
+        "nonvacuity": "The path on three vertices satisfies the graph hypotheses. Its least adjacency eigenvalue is negative, so there are ordered pairs in its stable interval.",
+        "preparer": "site-publication-571b098c2667ab009b3ba99c6e940f80aca2cfc6",
+        "reviewer": "site-review-vvTtLSzv3O_-P2cdeHcPi8oP7Y5jLKDVt7XQKNycPsM",
+        "source_sha256": "77a9d534268cde5792dff8aa605948558068cf5016668c57c9cf00932d28316e",
+        "target_digest": "20fc6d7c080955e145ba5a042aa266e7124e892119e0bff3f9077aaa06bb2b5d"
+      },
       "source": {
         "authors": [
           "Yingying Zhang",
@@ -35,7 +59,7 @@
         "revision": "571b098c2667ab009b3ba99c6e940f80aca2cfc6",
         "sha256": "77a9d534268cde5792dff8aa605948558068cf5016668c57c9cf00932d28316e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "20fc6d7c080955e145ba5a042aa266e7124e892119e0bff3f9077aaa06bb2b5d"
     }
   }
